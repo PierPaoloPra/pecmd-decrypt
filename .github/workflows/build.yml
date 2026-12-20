@@ -13,14 +13,37 @@ jobs:
     - name: Scarica il codice sorgente
       uses: actions/checkout@v6
 
+    - name: Scarica Microsoft Detours
+      uses: actions/checkout@v6
+      with:
+        repository: microsoft/Detours
+        path: Detours
+
     - name: Configura MSBuild (Visual Studio)
       uses: microsoft/setup-msbuild@v2
 
-    - name: Compila 32-bit (Win32)
-      run: msbuild DetourHook\DetourHook.sln /p:Configuration=Release /p:Platform=Win32 /p:PlatformToolset=v145 /p:WindowsTargetPlatformVersion=10.0
+    - name: Compila Detours e progetto 32-bit (Win32)
+      shell: cmd
+      run: |
+        call "C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\Build\vcvars32.bat"
+        cd Detours\src
+        nmake
+        cd ..\..
+        set INCLUDE=%CD%\Detours\include;%INCLUDE%
+        set LIB=%CD%\Detours\lib.X86;%LIB%
+        msbuild DetourHook\DetourHook.sln /p:Configuration=Release /p:Platform=Win32 /p:PlatformToolset=v145 /p:WindowsTargetPlatformVersion=10.0
 
-    - name: Compila 64-bit (x64)
-      run: msbuild DetourHook\DetourHook.sln /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v145 /p:WindowsTargetPlatformVersion=10.0
+    - name: Compila Detours e progetto 64-bit (x64)
+      shell: cmd
+      run: |
+        call "C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+        cd Detours\src
+        nmake clean
+        nmake
+        cd ..\..
+        set INCLUDE=%CD%\Detours\include;%INCLUDE%
+        set LIB=%CD%\Detours\lib.X64;%LIB%
+        msbuild DetourHook\DetourHook.sln /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v145 /p:WindowsTargetPlatformVersion=10.0
 
     - name: Prepara pacchetto da scaricare
       uses: actions/upload-artifact@v6
