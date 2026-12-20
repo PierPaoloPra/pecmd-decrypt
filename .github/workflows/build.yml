@@ -31,7 +31,7 @@ jobs:
         cd ..\..
         set INCLUDE=%CD%\Detours\include;%INCLUDE%
         set LIB=%CD%\Detours\lib.X86;%LIB%
-        msbuild DetourHook\DetourHook.sln /p:Configuration=Release /p:Platform=Win32 /p:PlatformToolset=v145 /p:WindowsTargetPlatformVersion=10.0
+        msbuild DetourHook\DetourHook.sln /p:Configuration=Release /p:Platform=Win32 /p:PlatformToolset=v145 /p:WindowsTargetPlatformVersion=10.0 /p:UseEnv=true
 
     - name: Compila Detours e progetto 64-bit (x64)
       shell: cmd
@@ -43,7 +43,7 @@ jobs:
         cd ..\..
         set INCLUDE=%CD%\Detours\include;%INCLUDE%
         set LIB=%CD%\Detours\lib.X64;%LIB%
-        msbuild DetourHook\DetourHook.sln /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v145 /p:WindowsTargetPlatformVersion=10.0
+        msbuild DetourHook\DetourHook.sln /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v145 /p:WindowsTargetPlatformVersion=10.0 /p:UseEnv=true
 
     - name: Prepara pacchetto da scaricare
       uses: actions/upload-artifact@v6
